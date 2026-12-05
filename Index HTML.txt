@@ -1,1274 +1,1354 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Riad Al Andalous | Luxury Boutique Guesthouse Marrakech</title>
-<meta name="description" content="Experience authentic Moroccan hospitality at Riad Al Andalous. Traditional riad in the heart of Marrakech Medina with rooftop terrace, hammam, and gourmet dining.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
---terracotta: #c15b3a;
---terracotta-dark: #a0462a;
---gold: #c9a227;
---gold-light: #e8d5a3;
---deep-green: #1e3a2f;
---cream: #faf6f0;
---warm-white: #fffcf7;
---charcoal: #2a2a2a;
---sand: #d4c4a8;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-font-family: 'Montserrat', sans-serif;
-background: var(--cream);
-color: var(--charcoal);
-line-height: 1.7;
-overflow-x: hidden;
-}
-
-h1, h2, h3, h4 {
-font-family: 'Cormorant Garamond', serif;
-font-weight: 600;
-}
-
-.zellige-strip {
-height: 6px;
-background: repeating-linear-gradient(
-45deg,
-var(--terracotta) 0px, var(--terracotta) 15px,
-var(--gold) 15px, var(--gold) 30px,
-var(--deep-green) 30px, var(--deep-green) 45px,
-var(--terracotta) 45px, var(--terracotta) 60px
-);
-}
-
-nav {
-position: fixed;
-top: 0;
-width: 100%;
-z-index: 1000;
-background: rgba(250, 246, 240, 0.95);
-backdrop-filter: blur(12px);
-border-bottom: 1px solid rgba(201, 162, 39, 0.3);
-transition: all 0.4s ease;
-}
-
-nav.scrolled {
-box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-}
-
-.nav-container {
-max-width: 1300px;
-margin: 0 auto;
-padding: 1rem 2rem;
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
-
-.logo {
-font-family: 'Cormorant Garamond', serif;
-font-size: 1.8rem;
-color: var(--terracotta);
-text-decoration: none;
-font-weight: 700;
-letter-spacing: 1px;
-}
-
-.logo span {
-color: var(--gold);
-font-size: 0.9rem;
-display: block;
-letter-spacing: 3px;
-text-transform: uppercase;
-font-family: 'Montserrat', sans-serif;
-font-weight: 300;
-}
-
-.nav-links {
-display: flex;
-gap: 2.5rem;
-list-style: none;
-align-items: center;
-}
-
-.nav-links a {
-text-decoration: none;
-color: var(--charcoal);
-font-size: 0.85rem;
-font-weight: 500;
-text-transform: uppercase;
-letter-spacing: 1.5px;
-position: relative;
-transition: color 0.3s;
-}
-
-.nav-links a::after {
-content: '';
-position: absolute;
-bottom: -6px;
-left: 0;
-width: 0;
-height: 2px;
-background: var(--gold);
-transition: width 0.3s ease;
-}
-
-.nav-links a:hover { color: var(--terracotta); }
-.nav-links a:hover::after { width: 100%; }
-
-.book-btn {
-background: var(--terracotta);
-color: white !important;
-padding: 0.7rem 1.8rem;
-border-radius: 0;
-transition: all 0.3s;
-}
-
-.book-btn::after { display: none !important; }
-
-.book-btn:hover {
-background: var(--terracotta-dark);
-transform: translateY(-2px);
-}
-
-.mobile-menu-btn {
-display: none;
-background: none;
-border: none;
-font-size: 1.5rem;
-cursor: pointer;
-color: var(--terracotta);
-}
-
-.hero {
-height: 100vh;
-position: relative;
-display: flex;
-align-items: center;
-justify-content: center;
-overflow: hidden;
-}
-
-.hero-bg {
-position: absolute;
-top: 0; left: 0;
-width: 100%; height: 100%;
-background: linear-gradient(135deg, rgba(30, 58, 47, 0.7), rgba(193, 91, 58, 0.5)),
-url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&q=80') center/cover;
-animation: slowZoom 20s ease-in-out infinite alternate;
-}
-
-@keyframes slowZoom {
-from { transform: scale(1); }
-to { transform: scale(1.08); }
-}
-
-.hero-content {
-position: relative;
-z-index: 2;
-text-align: center;
-color: white;
-max-width: 800px;
-padding: 0 2rem;
-animation: fadeInUp 1.2s ease;
-}
-
-@keyframes fadeInUp {
-from { opacity: 0; transform: translateY(40px); }
-to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-subtitle {
-font-family: 'Montserrat', sans-serif;
-font-size: 0.9rem;
-letter-spacing: 6px;
-text-transform: uppercase;
-margin-bottom: 1.5rem;
-color: var(--gold-light);
-}
-
-.hero h1 {
-font-size: 5rem;
-margin-bottom: 1.5rem;
-line-height: 1.1;
-text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
-}
-
-.hero p {
-font-size: 1.2rem;
-font-weight: 300;
-margin-bottom: 2.5rem;
-opacity: 0.95;
-}
-
-.hero-cta {
-display: inline-flex;
-gap: 1rem;
-flex-wrap: wrap;
-justify-content: center;
-}
-
-.btn-primary {
-padding: 1rem 2.5rem;
-background: var(--gold);
-color: var(--charcoal);
-text-decoration: none;
-font-weight: 600;
-font-size: 0.85rem;
-letter-spacing: 2px;
-text-transform: uppercase;
-border: 2px solid var(--gold);
-transition: all 0.3s;
-}
-
-.btn-primary:hover {
-background: transparent;
-color: var(--gold);
-}
-
-.btn-secondary {
-padding: 1rem 2.5rem;
-background: transparent;
-color: white;
-text-decoration: none;
-font-weight: 500;
-font-size: 0.85rem;
-letter-spacing: 2px;
-text-transform: uppercase;
-border: 2px solid rgba(255,255,255,0.5);
-transition: all 0.3s;
-}
-
-.btn-secondary:hover {
-border-color: white;
-background: rgba(255,255,255,0.1);
-}
-
-.scroll-indicator {
-position: absolute;
-bottom: 2rem;
-left: 50%;
-transform: translateX(-50%);
-color: white;
-opacity: 0.7;
-animation: bounce 2s infinite;
-}
-
-@keyframes bounce {
-0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-40% { transform: translateX(-50%) translateY(-10px); }
-60% { transform: translateX(-50%) translateY(-5px); }
-}
-
-section {
-padding: 6rem 2rem;
-}
-
-.container {
-max-width: 1200px;
-margin: 0 auto;
-}
-
-.section-header {
-text-align: center;
-margin-bottom: 4rem;
-}
-
-.section-header h2 {
-font-size: 3rem;
-color: var(--terracotta);
-margin-bottom: 1rem;
-}
-
-.section-header p {
-color: #777;
-font-size: 1.1rem;
-max-width: 600px;
-margin: 0 auto;
-}
-
-.divider {
-width: 60px;
-height: 3px;
-background: var(--gold);
-margin: 1.5rem auto;
-}
-
-.about {
-background: var(--warm-white);
-}
-
-.about-grid {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 4rem;
-align-items: center;
-}
-
-.about-images {
-position: relative;
-}
-
-.about-img-main {
-width: 100%;
-height: 500px;
-object-fit: cover;
-border-radius: 0;
-box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-}
-
-.about-img-accent {
-position: absolute;
-bottom: -30px;
-right: -30px;
-width: 250px;
-height: 250px;
-object-fit: cover;
-border: 8px solid var(--warm-white);
-box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-}
-
-.about-text h3 {
-font-size: 2.2rem;
-color: var(--deep-green);
-margin-bottom: 1.5rem;
-}
-
-.about-text p {
-margin-bottom: 1.2rem;
-color: #555;
-font-size: 1.05rem;
-}
-
-.about-features {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 1.5rem;
-margin-top: 2rem;
-}
-
-.feature-item {
-display: flex;
-align-items: center;
-gap: 0.8rem;
-}
-
-.feature-icon {
-width: 40px;
-height: 40px;
-background: var(--gold-light);
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 1.2rem;
-}
-
-.rooms {
-background: var(--cream);
-}
-
-.rooms-grid {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 2rem;
-}
-
-.room-card {
-background: white;
-overflow: hidden;
-box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-transition: all 0.4s ease;
-position: relative;
-}
-
-.room-card:hover {
-transform: translateY(-8px);
-box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-}
-
-.room-image {
-height: 280px;
-overflow: hidden;
-position: relative;
-}
-
-.room-image img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-transition: transform 0.6s ease;
-}
-
-.room-card:hover .room-image img {
-transform: scale(1.1);
-}
-
-.room-badge {
-position: absolute;
-top: 1rem;
-right: 1rem;
-background: var(--gold);
-color: var(--charcoal);
-padding: 0.4rem 1rem;
-font-size: 0.75rem;
-font-weight: 600;
-text-transform: uppercase;
-letter-spacing: 1px;
-}
-
-.room-info {
-padding: 1.8rem;
-}
-
-.room-info h3 {
-font-size: 1.6rem;
-color: var(--terracotta);
-margin-bottom: 0.5rem;
-}
-
-.room-meta {
-display: flex;
-gap: 1.5rem;
-margin: 1rem 0;
-font-size: 0.85rem;
-color: #888;
-}
-
-.room-meta span {
-display: flex;
-align-items: center;
-gap: 0.3rem;
-}
-
-.room-price {
-font-size: 1.4rem;
-color: var(--deep-green);
-font-weight: 600;
-margin-top: 0.5rem;
-}
-
-.room-price span {
-font-size: 0.85rem;
-color: #999;
-font-weight: 400;
-}
-
-.amenities {
-background: var(--deep-green);
-color: white;
-position: relative;
-overflow: hidden;
-}
-
-.amenities::before {
-content: '';
-position: absolute;
-top: -50%;
-right: -20%;
-width: 600px;
-height: 600px;
-background: rgba(201, 162, 39, 0.05);
-border-radius: 50%;
-}
-
-.amenities .section-header h2 {
-color: var(--gold-light);
-}
-
-.amenities .section-header p {
-color: rgba(255,255,255,0.7);
-}
-
-.amenities-grid {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 2.5rem;
-position: relative;
-z-index: 1;
-}
-
-.amenity-item {
-text-align: center;
-padding: 2rem 1rem;
-background: rgba(255,255,255,0.03);
-border: 1px solid rgba(201, 162, 39, 0.2);
-transition: all 0.3s;
-}
-
-.amenity-item:hover {
-background: rgba(255,255,255,0.08);
-border-color: var(--gold);
-transform: translateY(-5px);
-}
-
-.amenity-icon {
-font-size: 2.5rem;
-margin-bottom: 1rem;
-}
-
-.amenity-item h4 {
-font-size: 1.2rem;
-margin-bottom: 0.5rem;
-color: var(--gold-light);
-}
-
-.amenity-item p {
-font-size: 0.9rem;
-color: rgba(255,255,255,0.7);
-font-weight: 300;
-}
-
-.gallery {
-background: var(--warm-white);
-padding-bottom: 4rem;
-}
-
-.gallery-grid {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-grid-template-rows: repeat(2, 250px);
-gap: 0.5rem;
-}
-
-.gallery-item {
-overflow: hidden;
-position: relative;
-cursor: pointer;
-}
-
-.gallery-item img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-transition: transform 0.5s ease;
-}
-
-.gallery-item:hover img {
-transform: scale(1.1);
-}
-
-.gallery-item.wide { grid-column: span 2; }
-.gallery-item.tall { grid-row: span 2; }
-
-.gallery-overlay {
-position: absolute;
-inset: 0;
-background: rgba(30, 58, 47, 0.6);
-display: flex;
-align-items: center;
-justify-content: center;
-opacity: 0;
-transition: opacity 0.3s;
-}
-
-.gallery-item:hover .gallery-overlay {
-opacity: 1;
-}
-
-.gallery-overlay span {
-color: white;
-font-size: 2rem;
-}
-
-.testimonials {
-background: var(--cream);
-text-align: center;
-}
-
-.testimonial-slider {
-max-width: 800px;
-margin: 0 auto;
-position: relative;
-}
-
-.testimonial-item {
-display: none;
-animation: fadeIn 0.6s ease;
-}
-
-.testimonial-item.active {
-display: block;
-}
-
-@keyframes fadeIn {
-from { opacity: 0; }
-to { opacity: 1; }
-}
-
-.testimonial-text {
-font-family: 'Cormorant Garamond', serif;
-font-size: 1.8rem;
-font-style: italic;
-color: var(--charcoal);
-margin-bottom: 2rem;
-line-height: 1.5;
-}
-
-.testimonial-author {
-font-weight: 600;
-color: var(--terracotta);
-}
-
-.testimonial-location {
-font-size: 0.9rem;
-color: #888;
-}
-
-.testimonial-dots {
-display: flex;
-justify-content: center;
-gap: 0.5rem;
-margin-top: 2rem;
-}
-
-.dot {
-width: 10px;
-height: 10px;
-border-radius: 50%;
-background: #ccc;
-cursor: pointer;
-transition: all 0.3s;
-}
-
-.dot.active {
-background: var(--gold);
-width: 30px;
-border-radius: 5px;
-}
-
-.booking {
-background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
-color: white;
-position: relative;
-overflow: hidden;
-}
-
-.booking::before {
-content: '';
-position: absolute;
-top: 0; left: 0; right: 0; bottom: 0;
-background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/></svg>');
-background-size: 80px;
-opacity: 0.5;
-}
-
-.booking .section-header h2 {
-color: white;
-}
-
-.booking .section-header p {
-color: rgba(255,255,255,0.8);
-}
-
-.booking-grid {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 4rem;
-position: relative;
-z-index: 1;
-}
-
-.booking-info h3 {
-font-size: 2rem;
-margin-bottom: 1.5rem;
-color: var(--gold-light);
-}
-
-.booking-info p {
-margin-bottom: 1.5rem;
-opacity: 0.9;
-}
-
-.contact-detail {
-display: flex;
-align-items: center;
-gap: 1rem;
-margin-bottom: 1rem;
-}
-
-.contact-detail span:first-child {
-font-size: 1.3rem;
-}
-
-.booking-form {
-background: rgba(255,255,255,0.1);
-backdrop-filter: blur(10px);
-padding: 2.5rem;
-border: 1px solid rgba(255,255,255,0.2);
-}
-
-.form-group {
-margin-bottom: 1.5rem;
-}
-
-.form-group label {
-display: block;
-margin-bottom: 0.5rem;
-font-size: 0.85rem;
-text-transform: uppercase;
-letter-spacing: 1px;
-opacity: 0.9;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-width: 100%;
-padding: 1rem;
-border: 1px solid rgba(255,255,255,0.3);
-background: rgba(255,255,255,0.1);
-color: white;
-font-family: 'Montserrat', sans-serif;
-font-size: 1rem;
-outline: none;
-transition: all 0.3s;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-border-color: var(--gold);
-background: rgba(255,255,255,0.15);
-}
-
-.form-group input::placeholder {
-color: rgba(255,255,255,0.5);
-}
-
-.form-row {
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 1rem;
-}
-
-.submit-btn {
-width: 100%;
-padding: 1.2rem;
-background: var(--gold);
-color: var(--charcoal);
-border: none;
-font-family: 'Montserrat', sans-serif;
-font-weight: 600;
-font-size: 0.9rem;
-text-transform: uppercase;
-letter-spacing: 2px;
-cursor: pointer;
-transition: all 0.3s;
-}
-
-.submit-btn:hover {
-background: var(--gold-light);
-transform: translateY(-2px);
-}
-
-footer {
-background: var(--charcoal);
-color: rgba(255,255,255,0.7);
-padding: 4rem 2rem 2rem;
-}
-
-.footer-grid {
-display: grid;
-grid-template-columns: 2fr 1fr 1fr 1fr;
-gap: 3rem;
-max-width: 1200px;
-margin: 0 auto 3rem;
-}
-
-.footer-brand .logo {
-color: var(--gold);
-margin-bottom: 1rem;
-display: inline-block;
-}
-
-.footer-brand p {
-font-size: 0.95rem;
-line-height: 1.8;
-}
-
-.footer-col h4 {
-color: var(--gold-light);
-margin-bottom: 1.5rem;
-font-size: 1.2rem;
-}
-
-.footer-col ul {
-list-style: none;
-}
-
-.footer-col ul li {
-margin-bottom: 0.8rem;
-}
-
-.footer-col ul li a {
-color: rgba(255,255,255,0.7);
-text-decoration: none;
-transition: color 0.3s;
-font-size: 0.95rem;
-}
-
-.footer-col ul li a:hover {
-color: var(--gold);
-}
-
-.footer-bottom {
-border-top: 1px solid rgba(255,255,255,0.1);
-padding-top: 2rem;
-text-align: center;
-font-size: 0.85rem;
-max-width: 1200px;
-margin: 0 auto;
-}
-
-@media (max-width: 1024px) {
-.rooms-grid { grid-template-columns: repeat(2, 1fr); }
-.amenities-grid { grid-template-columns: repeat(2, 1fr); }
-.gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 200px); }
-.gallery-item.wide { grid-column: span 1; }
-.gallery-item.tall { grid-row: span 1; }
-}
-
-@media (max-width: 768px) {
-.nav-links { display: none; }
-.mobile-menu-btn { display: block; }
-.hero h1 { font-size: 3rem; }
-.about-grid { grid-template-columns: 1fr; }
-.about-img-accent { display: none; }
-.rooms-grid { grid-template-columns: 1fr; }
-.amenities-grid { grid-template-columns: 1fr 1fr; }
-.booking-grid { grid-template-columns: 1fr; }
-.footer-grid { grid-template-columns: 1fr; gap: 2rem; }
-.form-row { grid-template-columns: 1fr; }
-section { padding: 4rem 1.5rem; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiamcreativiy — Sacs faits main</title>
+  <style>
+    :root {
+      --ink: #25231f;
+      --cream: #f8f5ef;
+      --tan: #d6b994;
+      --green: #536b55;
+      --green-dark: #415643;
+      --line: #e5ded3;
+      --muted: #766f65;
+      --danger: #a23d32;
+      --wa: #25D366;
+      --wa-dark: #1da851;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Inter', Arial, Helvetica, sans-serif;
+    }
+
+    /* Header & Top Menus */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 245, 239, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: Georgia, serif;
+      font-size: 22px;
+      letter-spacing: 1.5px;
+      line-height: 1.1;
+    }
+    .brand small {
+      display: block;
+      font: 10px Arial, Helvetica, sans-serif;
+      letter-spacing: 2.5px;
+      margin-top: 3px;
+      color: var(--muted);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 15px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .nav-btn:hover { background: #ede6da; }
+    .nav-btn.active { background: var(--green); color: #fff; }
+    .search {
+      flex: 1;
+      min-width: 190px;
+      max-width: 280px;
+      display: flex;
+      align-items: center;
+      border: 1px solid #d8d0c4;
+      border-radius: 30px;
+      padding: 0 14px;
+      background: #fff;
+    }
+    .search span { color: var(--muted); font-size: 15px; }
+    .search input {
+      width: 100%;
+      border: 0;
+      outline: 0;
+      padding: 10px 8px;
+      background: transparent;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .search-clear {
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 4px;
+      display: none;
+    }
+
+    /* Main Pages */
+    main {
+      flex: 1;
+      padding: 32px 5% 40px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Home Page */
+    .hero {
+      padding: 40px 38px;
+      background: #eee5d8;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero h1 {
+      font: clamp(30px, 4.2vw, 52px) Georgia, serif;
+      font-weight: normal;
+      line-height: 1.08;
+      margin: 10px 0 16px;
+    }
+    .hero p {
+      max-width: 460px;
+      line-height: 1.65;
+      color: #5d544a;
+      font-size: 14px;
+      margin: 0 0 22px;
+    }
+    .eyebrow {
+      letter-spacing: 2.5px;
+      font-size: 11px;
+      color: var(--green);
+      font-weight: bold;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      border: 0;
+      background: var(--green);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 26px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-outline {
+      border: 1px solid #cfc4b5;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 18px;
+      border-radius: 26px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #f3ede3; }
+    .heroArt {
+      height: 260px;
+      border-radius: 45% 45% 10px 10px;
+      background: linear-gradient(135deg, #d5b999, #b38c66);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .bag {
+      width: 170px;
+      height: 155px;
+      border-radius: 14px 14px 26px 26px;
+      background: #7d5a3d;
+      position: relative;
+      box-shadow: 0 20px 32px rgba(101, 74, 48, 0.24);
+      margin-top: 28px;
+    }
+    .bag:before {
+      content: "";
+      position: absolute;
+      width: 84px;
+      height: 78px;
+      border: 11px solid #7d5a3d;
+      border-bottom: 0;
+      border-radius: 48px 48px 0 0;
+      top: -68px;
+      left: 43px;
+    }
+    .bag:after {
+      content: "HIAMCREATIVIY";
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #efe0c8;
+      letter-spacing: 2px;
+      font: 10px Georgia, serif;
+    }
+
+    .home-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 28px 0 16px;
+    }
+    .home-preview-head h2 { font: 24px Georgia, serif; font-weight: normal; margin: 0; }
+    .link-btn {
+      border: 0;
+      background: none;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .empty-box {
+      background: #fff;
+      border: 1px dashed #d6cbbd;
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-box h3 {
+      font: 20px Georgia, serif;
+      font-weight: normal;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .empty-box p { margin: 0; font-size: 13px; line-height: 1.6; }
+
+    /* Boutique Page */
+    .sectionTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 18px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .sectionTop h2 { font: 30px Georgia, serif; font-weight: normal; margin: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter-pill {
+      border: 1px solid #d8d0c4;
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .products.four-col { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo {
+      height: 220px;
+      background: #e8dfd2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .products.four-col .photo { height: 185px; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo .placeholder { font: 15px Georgia, serif; color: #88745d; }
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--green);
+      border: 1px solid var(--line);
+    }
+    .badge.out { color: var(--danger); }
+    .details { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .details h3 { font: 19px Georgia, serif; font-weight: normal; margin: 0 0 6px; }
+    .desc { color: var(--muted); font-size: 13px; line-height: 1.5; flex: 1; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 10px; }
+    .price { font-weight: bold; font-size: 15px; }
+    .stock { font-size: 12px; color: var(--green); font-weight: 600; }
+    .stock.out { color: var(--danger); }
+    .order {
+      width: 100%;
+      border: 0;
+      background: var(--green);
+      color: #fff;
+      padding: 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.18s ease;
+    }
+    .order:hover:not(:disabled) { background: var(--green-dark); }
+    .order:disabled { background: #bdb7ae; cursor: not-allowed; }
+
+    /* Info Pages */
+    .info-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+    .info-card h2 { font: 28px Georgia, serif; font-weight: normal; margin: 6px 0 14px; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+    .info-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .info-box { background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .info-box h3 { font: 16px Georgia, serif; margin: 0 0 8px; color: var(--ink); }
+    .info-box p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+    /* Admin View */
+    .admin-panel {
+      display: none;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 5% 40px;
+      flex: 1;
+    }
+    .admin-panel.show { display: block; }
+    .admin-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .admin-head h2 { font: 26px Georgia, serif; font-weight: normal; margin: 0 0 4px; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #f2ece2;
+      color: #6d5836;
+      border: 1px solid #dfd3c0;
+    }
+    .sync-pill.online { background: #e8f3eb; color: #2c5e3b; border-color: #c5e0cd; }
+    .admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .stat-box span { font-size: 12px; color: var(--muted); }
+    .stat-box strong { display: block; font-size: 22px; margin-top: 4px; }
+    .admin-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .adminForm,
+    .gh-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .adminForm input,
+    .adminForm textarea,
+    .gh-grid input {
+      padding: 10px 12px;
+      border: 1px solid #d8d0c4;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      min-width: 0;
+    }
+    .adminForm textarea { grid-column: span 2; resize: vertical; }
+    .file-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border: 1px dashed #bfb5a7;
+      border-radius: 8px;
+      background: var(--cream);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .file-label input { display: none; }
+    .adminList { margin-top: 8px; }
+    .adminRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .adminRow:last-child { border-bottom: 0; }
+    .adminRow-left { display: flex; align-items: center; gap: 12px; }
+    .adminThumb {
+      width: 54px;
+      height: 46px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #e8dfd2;
+      border: 1px solid var(--line);
+    }
+    .adminActions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      border: 1px solid #d8d0c4;
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: #f3ede3; }
+    .btn-sm.primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-sm.primary:hover { background: var(--green-dark); }
+    .btn-sm.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-sm.danger:hover { opacity: 0.9; }
+
+    /* Compact Footer with Small WhatsApp Icon Only */
+    footer {
+      margin-top: auto;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 10px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .wa-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(37, 211, 102, 0.28);
+      transition: transform 0.18s ease, background 0.18s ease;
+      flex-shrink: 0;
+    }
+    .wa-icon-btn:hover { background: var(--wa-dark); transform: scale(1.06); }
+    .wa-icon-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+    /* Delete Confirm Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(37, 35, 31, 0.5);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      max-width: 380px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+    .modal-box h3 { font: 20px Georgia, serif; margin: 0 0 8px; }
+    .modal-box p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 64px;
+      right: 18px;
+      z-index: 60;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 22px; }
+      .heroArt { height: 200px; }
+      .products, .products.four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .info-grid, .info-grid.two-col { grid-template-columns: 1fr; }
+      .adminForm, .gh-grid { grid-template-columns: 1fr 1fr; }
+      .adminForm textarea { grid-column: span 2; }
+    }
+    @media (max-width: 560px) {
+      header { padding: 12px 4%; gap: 10px; }
+      .search { max-width: none; flex-basis: 100%; order: 3; }
+      .products, .products.four-col { grid-template-columns: 1fr; }
+      .adminForm, .gh-grid { grid-template-columns: 1fr; }
+      .adminForm textarea { grid-column: span 1; }
+      .admin-stats { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
-<div class="zellige-strip"></div>
+  <!-- Header with Multiple Top Menus -->
+  <header>
+    <button type="button" class="brand" id="brandBtn">
+      HIAMCREATIVIY<small>SACS FAITS MAIN</small>
+    </button>
 
-<nav id="navbar">
-<div class="nav-container">
-<a href="#" class="logo">
-Riad Al Andalous
-<span>Marrakech Medina</span>
-</a>
-<ul class="nav-links">
-<li><a href="#about">Our Story</a></li>
-<li><a href="#rooms">Suites</a></li>
-<li><a href="#amenities">Experience</a></li>
-<li><a href="#gallery">Gallery</a></li>
-<li><a href="#contact" class="book-btn">Book Now</a></li>
-</ul>
-<button class="mobile-menu-btn">☰</button>
-</div>
-</nav>
+    <nav aria-label="Menu principal">
+      <button type="button" class="nav-btn active" data-page="accueil">Accueil</button>
+      <button type="button" class="nav-btn" data-page="boutique">Boutique</button>
+      <button type="button" class="nav-btn" data-page="apropos">À propos</button>
+      <button type="button" class="nav-btn" data-page="livraison">Livraison & FAQ</button>
+    </nav>
 
-<section class="hero">
-<div class="hero-bg"></div>
-<div class="hero-content">
-<p class="hero-subtitle">Luxury Boutique Guesthouse</p>
-<h1>Where Tradition<br>Meets Tranquility</h1>
-<p>Discover an oasis of calm in the heart of the Marrakech Medina. Authentic Moroccan architecture, world-class hospitality, and unforgettable moments await.</p>
-<div class="hero-cta">
-<a href="#rooms" class="btn-primary">Explore Suites</a>
-<a href="#contact" class="btn-secondary">Inquire Now</a>
-</div>
-</div>
-<div class="scroll-indicator">↓</div>
-</section>
+    <div class="search">
+      <span>⌕</span>
+      <input id="search" placeholder="Rechercher un sac…" autocomplete="off" aria-label="Rechercher un sac" />
+      <button type="button" class="search-clear" id="clearSearch" aria-label="Effacer">×</button>
+    </div>
+  </header>
 
-<section id="about" class="about">
-<div class="container">
-<div class="about-grid">
-<div class="about-images">
-<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80" alt="Riad Courtyard" class="about-img-main">
-<img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&q=80" alt="Zellige Detail" class="about-img-accent">
-</div>
-<div class="about-text">
-<h3>A Sanctuary in the Ancient Medina</h3>
-<p>Hidden behind an unassuming wooden door in the historic Mouassine district, Riad Al Andalous has been welcoming discerning travelers since 2004. Our 18th-century restored riad combines centuries-old Moroccan craftsmanship with modern luxury.</p>
-<p>Every corner tells a story — from the hand-laid zellige tiles of the central courtyard to the carved cedar ceilings of our suites. Our rooftop terrace offers panoramic views of the Atlas Mountains and the Koutoubia Mosque minaret.</p>
-<p>We are a proud member of the Moroccan National Tourism Confederation and committed to sustainable hospitality practices.</p>
-<div class="about-features">
-<div class="feature-item">
-<div class="feature-icon">🏛️</div>
-<span>18th Century Riad</span>
-</div>
-<div class="feature-item">
-<div class="feature-icon">🌿</div>
-<span>Organic Garden</span>
-</div>
-<div class="feature-item">
-<div class="feature-icon">🍽️</div>
-<span>Gourmet Kitchen</span>
-</div>
-<div class="feature-item">
-<div class="feature-icon">♨️</div>
-<span>Private Hammam</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
+  <!-- Multi-Page Storefront -->
+  <main id="storeMain">
 
-<section id="rooms" class="rooms">
-<div class="container">
-<div class="section-header">
-<h2>Our Suites</h2>
-<div class="divider"></div>
-<p>Each of our five individually designed suites offers a unique perspective on Moroccan artistry, comfort, and elegance.</p>
-</div>
-<div class="rooms-grid">
-<div class="room-card">
-<div class="room-image">
-<img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Berber Suite">
-<span class="room-badge">Most Popular</span>
-</div>
-<div class="room-info">
-<h3>Suite Berbère</h3>
-<p>Handwoven textiles and natural wool carpets create a warm, earthy retreat inspired by the Atlas Mountains.</p>
-<div class="room-meta">
-<span>👤 2 Guests</span>
-<span>📐 35 m²</span>
-<span>🛁 Bath</span>
-</div>
-<div class="room-price">€145 <span>/ night</span></div>
-</div>
-</div>
-<div class="room-card">
-<div class="room-image">
-<img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80" alt="Andalusian Suite">
-</div>
-<div class="room-info">
-<h3>Suite Andalouse</h3>
-<p>Intricate plasterwork and a private balcony overlooking the courtyard. A tribute to Moorish architecture.</p>
-<div class="room-meta">
-<span>👤 2 Guests</span>
-<span>📐 42 m²</span>
-<span>🛁 Bath</span>
-</div>
-<div class="room-price">€175 <span>/ night</span></div>
-</div>
-</div>
-<div class="room-card">
-<div class="room-image">
-<img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&q=80" alt="Imperial Suite">
-<span class="room-badge">Premium</span>
-</div>
-<div class="room-info">
-<h3>Suite Impériale</h3>
-<p>Our crown jewel. A sprawling suite with a private terrace, fireplace, and hand-painted cedar ceiling.</p>
-<div class="room-meta">
-<span>👤 3 Guests</span>
-<span>📐 55 m²</span>
-<span>🛁 Bath</span>
-</div>
-<div class="room-price">€240 <span>/ night</span></div>
-</div>
-</div>
-</div>
-</div>
-</section>
+    <!-- Page: Accueil -->
+    <section id="page-accueil" class="page active">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">FAIT À LA MAIN • AVEC AMOUR</div>
+          <h1>Des sacs uniques,<br />faits pour vous.</h1>
+          <p>Découvrez les pièces artisanales Hiamcreativiy, imaginées et confectionnées à la main avec soin. Chaque sac est réalisé en petite série.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="heroShopBtn">Découvrir la boutique</button>
+            <button type="button" class="btn-outline" id="heroAboutBtn">Notre savoir-faire</button>
+          </div>
+        </div>
+        <div class="heroArt"><div class="bag"></div></div>
+      </div>
 
-<section id="amenities" class="amenities">
-<div class="container">
-<div class="section-header">
-<h2>The Experience</h2>
-<div class="divider"></div>
-<p>Every stay at Riad Al Andalous is designed to immerse you in the best of Moroccan culture and comfort.</p>
-</div>
-<div class="amenities-grid">
-<div class="amenity-item">
-<div class="amenity-icon">🍳</div>
-<h4>Gourmet Breakfast</h4>
-<p>Freshly baked msemen, local honey, seasonal fruits, and mint tea served on the terrace or in the courtyard.</p>
-</div>
-<div class="amenity-item">
-<div class="amenity-icon">🧖</div>
-<h4>Traditional Hammam</h4>
-<p>Experience an authentic Moroccan spa ritual with black soap, ghassoul clay, and argan oil treatments.</p>
-</div>
-<div class="amenity-item">
-<div class="amenity-icon">🍲</div>
-<h4>Evening Dining</h4>
-<p>Reserve a private dinner of lamb tagine, pastilla, or vegetarian couscous prepared by our in-house chef.</p>
-</div>
-<div class="amenity-item">
-<div class="amenity-icon">🌅</div>
-<h4>Rooftop Terrace</h4>
-<p>360° views of the Medina, Atlas Mountains, and sunset calls to prayer. The perfect spot for evening aperitifs.</p>
-</div>
-<div class="amenity-item">
-<div class="amenity-icon">🗺️</div>
-<h4>Guided Medina Tours</h4>
-<p>Private half-day walking tours of the souks, palaces, and hidden gardens with our certified local guides.</p>
-</div>
-<div class="amenity-item">
-<div class="amenity-icon">✈️</div>
-<h4>Airport Transfer</h4>
-<p>Complimentary private transfer from Marrakech Menara Airport for stays of 3 nights or more.</p>
-</div>
-<div class="amenity-item">
-<div class="amenity-icon">📶</div>
-<h4>High-Speed WiFi</h4>
-<p>Stay connected with fiber-optic internet throughout the riad, including the rooftop terrace.</p>
-</div>
-<div class="amenity-item">
-<div class="amenity-icon">🛎️</div>
-<h4>Concierge Service</h4>
-<p>Restaurant reservations, excursion bookings, and personalized recommendations available 24/7.</p>
-</div>
-</div>
-</div>
-</section>
+      <div class="home-preview-head">
+        <h2>Sélection du moment</h2>
+        <button type="button" class="link-btn" id="seeAllBtn">Voir toute la boutique →</button>
+      </div>
+      <div class="products four-col" id="homeProducts"></div>
+      <div id="homeEmpty" class="empty-box" style="display:none">
+        <h3>Nouvelle collection en préparation</h3>
+        <p>Nos sacs faits main seront bientôt en ligne. Revenez très vite ou contactez-nous sur WhatsApp.</p>
+      </div>
+    </section>
 
-<section id="gallery" class="gallery">
-<div class="container">
-<div class="section-header">
-<h2>Gallery</h2>
-<div class="divider"></div>
-<p>A glimpse into the beauty and detail that awaits you at Riad Al Andalous.</p>
-</div>
-<div class="gallery-grid">
-<div class="gallery-item wide">
-<img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800&q=80" alt="Riad Courtyard">
-<div class="gallery-overlay"><span>+</span></div>
-</div>
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=400&q=80" alt="Zellige Detail">
-<div class="gallery-overlay"><span>+</span></div>
-</div>
-<div class="gallery-item tall">
-<img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Rooftop View">
-<div class="gallery-overlay"><span>+</span></div>
-</div>
-<div class="gallery-item">
-<img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400&q=80" alt="Bedroom Detail">
-<div class="gallery-overlay"><span>+</span></div>
-</div>
-<div class="gallery-item wide">
-<img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80" alt="Dining Experience">
-<div class="gallery-overlay"><span>+</span></div>
-</div>
-</div>
-</div>
-</section>
+    <!-- Page: Boutique -->
+    <section id="page-boutique" class="page">
+      <div class="sectionTop">
+        <h2>La collection</h2>
+        <span class="muted" id="count">0 modèle(s)</span>
+      </div>
+      <div class="filters" id="categoryFilters"></div>
+      <div class="products" id="products"></div>
+      <div id="empty" class="empty-box" style="display:none">
+        <h3 id="emptyTitle">Aucun sac disponible pour le moment</h3>
+        <p id="emptyDesc">De nouvelles créations artisanales arrivent bientôt.</p>
+      </div>
+    </section>
 
-<section class="testimonials">
-<div class="container">
-<div class="section-header">
-<h2>Guest Stories</h2>
-<div class="divider"></div>
-</div>
-<div class="testimonial-slider">
-<div class="testimonial-item active">
-<p class="testimonial-text">"Staying at Riad Al Andalous was the highlight of our Morocco trip. The attention to detail, the warmth of the staff, and the beauty of the riad itself made us feel like we had discovered a secret world. We will absolutely return."</p>
-<p class="testimonial-author">Sophie & Marcus</p>
-<p class="testimonial-location">London, United Kingdom</p>
-</div>
-<div class="testimonial-item">
-<p class="testimonial-text">"We have stayed in riads across Morocco, and this is simply the best. The hammam experience was transformative, and the rooftop breakfasts with views of the Atlas Mountains were unforgettable."</p>
-<p class="testimonial-author">Claire Dubois</p>
-<p class="testimonial-location">Paris, France</p>
-</div>
-<div class="testimonial-item">
-<p class="testimonial-text">"The location is perfect — quiet enough to escape the chaos of the souks, yet a 5-minute walk from Jemaa el-Fnaa. The Suite Impériale is worth every euro. Pure magic."</p>
-<p class="testimonial-author">Thomas & Anna</p>
-<p class="testimonial-location">Berlin, Germany</p>
-</div>
-<div class="testimonial-dots">
-<span class="dot active" onclick="showTestimonial(0)"></span>
-<span class="dot" onclick="showTestimonial(1)"></span>
-<span class="dot" onclick="showTestimonial(2)"></span>
-</div>
-</div>
-</div>
-</section>
+    <!-- Page: À propos -->
+    <section id="page-apropos" class="page">
+      <div class="info-card">
+        <div class="eyebrow">NOTRE HISTOIRE</div>
+        <h2>Hiamcreativiy, l’art du sac fait main</h2>
+        <p class="muted" style="max-width:680px;line-height:1.7;font-size:14px">
+          Chaque création Hiamcreativiy est façonnée à la main en petites séries. Nous sélectionnons des matières naturelles et durables — raphia, coton, cuir et tissus artisanaux — pour proposer des sacs authentiques, élégants et uniques.
+        </p>
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>100% Fait main</h3>
+            <p>Chaque modèle est assemblé et fini à la main avec une attention particulière aux détails.</p>
+          </div>
+          <div class="info-box">
+            <h3>Petites séries</h3>
+            <p>Nos quantités sont volontairement limitées afin que chaque pièce reste originale.</p>
+          </div>
+          <div class="info-box">
+            <h3>Commande directe</h3>
+            <p>Choisissez votre sac dans la boutique et validez votre commande en un clic sur WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="contact" class="booking">
-<div class="container">
-<div class="section-header">
-<h2>Reserve Your Stay</h2>
-<div class="divider"></div>
-<p>Direct bookings receive complimentary airport transfer and a welcome hammam session.</p>
-</div>
-<div class="booking-grid">
-<div class="booking-info">
-<h3>Why Book Directly?</h3>
-<p>When you book through our website, you receive exclusive benefits not available on third-party platforms:</p>
-<ul style="margin: 1.5rem 0; padding-left: 1.5rem; line-height: 2;">
-<li>Complimentary airport transfer (value €25)</li>
-<li>Welcome traditional hammam session</li>
-<li>Best price guarantee — always lower than Booking.com</li>
-<li>Flexible cancellation up to 48 hours before arrival</li>
-<li>Personalized pre-arrival concierge service</li>
-</ul>
-<div style="margin-top: 2rem;">
-<div class="contact-detail">
-<span>📍</span>
-<span>14 Derb Sidi Bouloukat, Mouassine, Medina, 40000 Marrakech</span>
-</div>
-<div class="contact-detail">
-<span>📞</span>
-<span>+212 524 38 90 12</span>
-</div>
-<div class="contact-detail">
-<span>✉️</span>
-<span>bonjour@riadalandalous.ma</span>
-</div>
-<div class="contact-detail">
-<span>🕒</span>
-<span>Check-in: 14:00 | Check-out: 12:00</span>
-</div>
-</div>
-</div>
-<div class="booking-form">
-<form onsubmit="handleBooking(event)">
-<div class="form-row">
-<div class="form-group">
-<label>First Name</label>
-<input type="text" placeholder="Your first name" required>
-</div>
-<div class="form-group">
-<label>Last Name</label>
-<input type="text" placeholder="Your last name" required>
-</div>
-</div>
-<div class="form-group">
-<label>Email Address</label>
-<input type="email" placeholder="your@email.com" required>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label>Check-in Date</label>
-<input type="date" required>
-</div>
-<div class="form-group">
-<label>Check-out Date</label>
-<input type="date" required>
-</div>
-</div>
-<div class="form-row">
-<div class="form-group">
-<label>Suite</label>
-<select required>
-<option value="">Select a suite</option>
-<option value="berbere">Suite Berbère — €145/night</option>
-<option value="andalouse">Suite Andalouse — €175/night</option>
-<option value="imperiale">Suite Impériale — €240/night</option>
-</select>
-</div>
-<div class="form-group">
-<label>Guests</label>
-<select required>
-<option value="1">1 Guest</option>
-<option value="2">2 Guests</option>
-<option value="3">3 Guests</option>
-</select>
-</div>
-</div>
-<div class="form-group">
-<label>Special Requests</label>
-<textarea rows="3" placeholder="Dietary requirements, airport transfer, celebration details..."></textarea>
-</div>
-<button type="submit" class="submit-btn">Send Inquiry</button>
-<p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; opacity: 0.8;">We will respond within 2 hours during business hours.</p>
-</form>
-</div>
-</div>
-</div>
-</section>
+    <!-- Page: Livraison & FAQ -->
+    <section id="page-livraison" class="page">
+      <div class="info-card">
+        <div class="eyebrow">INFORMATIONS PRATIQUES</div>
+        <h2>Livraison & Questions fréquentes</h2>
+        <div class="info-grid two-col">
+          <div class="info-box">
+            <h3>Comment commander un sac ?</h3>
+            <p>Allez dans l’onglet Boutique et cliquez sur « Commander ce sac » : votre demande s’ouvre directement sur WhatsApp avec le nom et le prix du modèle.</p>
+          </div>
+          <div class="info-box">
+            <h3>Livraison au Maroc</h3>
+            <p>Livraison disponible partout au Maroc sous 24h à 72h selon votre ville. Les détails sont confirmés dès validation de votre commande.</p>
+          </div>
+          <div class="info-box">
+            <h3>Paiement</h3>
+            <p>Paiement simple à la livraison (espèces) ou par virement bancaire sur demande.</p>
+          </div>
+          <div class="info-box">
+            <h3>Demande personnalisée</h3>
+            <p>Vous souhaitez une couleur ou une taille particulière ? Cliquez sur l’icône WhatsApp en bas de la page pour nous écrire.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<footer>
-<div class="footer-grid">
-<div class="footer-brand">
-<a href="#" class="logo">Riad Al Andalous</a>
-<p>An 18th-century restored riad in the heart of Marrakech's ancient Medina. We offer authentic Moroccan hospitality, luxury suites, and unforgettable cultural experiences.</p>
-</div>
-<div class="footer-col">
-<h4>Explore</h4>
-<ul>
-<li><a href="#about">Our Story</a></li>
-<li><a href="#rooms">Suites</a></li>
-<li><a href="#amenities">Experiences</a></li>
-<li><a href="#gallery">Gallery</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4>Information</h4>
-<ul>
-<li><a href="#">Cancellation Policy</a></li>
-<li><a href="#">Accessibility</a></li>
-<li><a href="#">Sustainability</a></li>
-<li><a href="#">Press & Media</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4>Connect</h4>
-<ul>
-<li><a href="#">Instagram</a></li>
-<li><a href="#">Facebook</a></li>
-<li><a href="#">TripAdvisor</a></li>
-<li><a href="#">Booking.com</a></li>
-</ul>
-</div>
-</div>
-<div class="footer-bottom">
-<p>© 2026 Riad Al Andalous. All rights reserved. | Registered with the Moroccan National Tourism Office.</p>
-</div>
-</footer>
+  </main>
 
-<script>
-window.addEventListener('scroll', () => {
-const navbar = document.getElementById('navbar');
-if (window.scrollY > 50) {
-navbar.classList.add('scrolled');
-} else {
-navbar.classList.remove('scrolled');
-}
-});
+  <!-- Secret Admin Panel (Code: Hind123) -->
+  <section class="admin-panel" id="admin">
+    <div class="admin-head">
+      <div>
+        <h2>Gestion Hiamcreativiy</h2>
+        <div class="muted">Ajoutez vos sacs, modifiez le stock après une commande ou supprimez un modèle.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span class="sync-pill" id="syncStatusPill">Sauvegarde locale</span>
+        <button type="button" class="btn-outline" id="exitAdminBtn">Retour au site</button>
+      </div>
+    </div>
 
-let currentTestimonial = 0;
-const testimonials = document.querySelectorAll('.testimonial-item');
-const dots = document.querySelectorAll('.dot');
+    <div class="admin-stats">
+      <div class="stat-box"><span>Modèles</span><strong id="statModels">0</strong></div>
+      <div class="stat-box"><span>Total en stock</span><strong id="statStock">0</strong></div>
+      <div class="stat-box"><span>Modèles épuisés</span><strong id="statOut">0</strong></div>
+    </div>
 
-function showTestimonial(index) {
-testimonials.forEach(t => t.classList.remove('active'));
-dots.forEach(d => d.classList.remove('active'));
-testimonials[index].classList.add('active');
-dots[index].classList.add('active');
-currentTestimonial = index;
-}
+    <div class="admin-card">
+      <strong style="font-size:14px">Ajouter un nouveau sac</strong>
+      <form id="addForm">
+        <div class="adminForm">
+          <input id="name" placeholder="Nom du sac *" required />
+          <input id="category" placeholder="Catégorie (Cabas, Crochet...)" />
+          <input id="price" type="number" min="0" step="1" placeholder="Prix (DH) *" required />
+          <input id="stock" type="number" min="0" step="1" placeholder="Stock *" required />
+          <input id="image" type="url" placeholder="URL photo (facultatif)" />
+          <label class="file-label">
+            <span id="fileLabelText">Ou choisir une photo</span>
+            <input id="imageFile" type="file" accept="image/*" />
+          </label>
+          <textarea id="description" placeholder="Description (facultatif)" rows="2"></textarea>
+          <button type="submit" class="btn-primary" style="border-radius:8px">Ajouter le sac</button>
+        </div>
+      </form>
+    </div>
 
-setInterval(() => {
-currentTestimonial = (currentTestimonial + 1) % testimonials.length;
-showTestimonial(currentTestimonial);
-}, 6000);
+    <div class="admin-card">
+      <strong style="font-size:14px">Stock actuel</strong>
+      <div class="adminList" id="adminList"></div>
+    </div>
 
-function handleBooking(e) {
-e.preventDefault();
-alert('Thank you for your inquiry! We have received your request and will contact you within 2 hours to confirm availability and complete your reservation.\n\n— The Team at Riad Al Andalous');
-e.target.reset();
-}
+    <!-- GitHub Repository Sync (saves bags.json directly into your GitHub repo) -->
+    <div class="admin-card">
+      <strong style="font-size:14px">Sauvegarde automatique sur GitHub (visible dans le monde entier)</strong>
+      <p class="muted" style="margin:6px 0 0;line-height:1.5">
+        Renseignez votre compte GitHub, le nom de votre dépôt et votre token privé (Personal Access Token avec permission <code>Contents: Read and write</code>). Le token reste enregistré uniquement sur votre appareil et met automatiquement à jour le fichier <code>bags.json</code> de votre dépôt pour tous vos visiteurs.
+      </p>
+      <div class="gh-grid">
+        <input id="ghOwnerInput" placeholder="Nom d'utilisateur GitHub" />
+        <input id="ghRepoInput" placeholder="Nom du dépôt (ex: hiamcreativiy)" />
+        <input id="ghTokenInput" type="password" placeholder="Token GitHub (ghp_... ou github_pat_...)" />
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-sm primary" id="saveGhBtn">Connecter & synchroniser GitHub</button>
+        <button type="button" class="btn-sm" id="pullGhBtn">Actualiser depuis GitHub</button>
+      </div>
+    </div>
+  </section>
 
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-anchor.addEventListener('click', function(e) {
-e.preventDefault();
-const target = document.querySelector(this.getAttribute('href'));
-if (target) {
-target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-});
-});
-</script>
+  <!-- Compact Footer with Small WhatsApp Icon Only (No Phone Number Displayed) -->
+  <footer>
+    <span>© 2026 Hiamcreativiy — Sacs faits main</span>
+    <a
+      class="wa-icon-btn"
+      id="wa"
+      href="#"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contacter sur WhatsApp"
+      title="Contacter sur WhatsApp"
+    >
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.353.615 4.65 1.783 6.673L2.667 29.333l6.827-1.79A13.27 13.27 0 0 0 16.004 29.34c7.363 0 13.333-5.973 13.333-13.336 0-7.364-5.97-13.337-13.333-13.337zm0 24.42c-2.095 0-4.146-.563-5.932-1.627l-.425-.252-4.051 1.063 1.081-3.949-.277-.44a11.05 11.05 0 0 1-1.693-5.878c0-6.115 4.975-11.09 11.094-11.09 6.118 0 11.09 4.975 11.09 11.09 0 6.116-4.972 11.083-10.887 11.083zm6.084-8.303c-.333-.167-1.974-.974-2.28-1.085-.306-.112-.528-.167-.751.167-.223.333-.862 1.085-1.057 1.307-.195.223-.39.25-.723.084-.333-.167-1.408-.519-2.681-1.655-.991-.884-1.66-1.976-1.855-2.31-.195-.333-.021-.514.146-.68.15-.149.333-.39.5-.585.167-.195.223-.333.334-.556.111-.223.056-.417-.028-.584-.084-.167-.751-1.809-1.029-2.476-.271-.651-.546-.563-.751-.573l-.64-.011c-.223 0-.584.084-.89.417-.306.334-1.168 1.142-1.168 2.784s1.196 3.229 1.363 3.452c.167.223 2.353 3.593 5.701 5.039.796.344 1.418.549 1.903.703.8.254 1.528.218 2.104.132.642-.096 1.974-.807 2.252-1.586.278-.779.278-1.447.195-1.586-.083-.139-.306-.223-.639-.39z"/>
+      </svg>
+    </a>
+  </footer>
 
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-bg" id="deleteModal">
+    <div class="modal-box">
+      <h3>Supprimer ce sac ?</h3>
+      <p id="deleteModalText">Cette action retirera ce sac de votre boutique.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-sm" id="cancelDeleteBtn">Annuler</button>
+        <button type="button" class="btn-sm danger" id="confirmDeleteBtn">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      // ============================================================
+      // CONFIGURATION GITHUB PAGES
+      // Remplacez ces deux valeurs par votre nom d'utilisateur et le nom de votre dépôt GitHub :
+      // ============================================================
+      const DEFAULT_GH_OWNER = ""; // ex: "hind-atelier"
+      const DEFAULT_GH_REPO = "";  // ex: "hiamcreativiy"
+      const GH_BRANCH = "main";
+      const GH_DATA_FILE = "bags.json";
+
+      const ADMIN_CODE = 'hind123';
+      const WA_NUMBER = '212660305561';
+      const LOCAL_BAGS_KEY = 'hiamcreativiy_gh_bags_v1';
+      const LOCAL_GH_CFG_KEY = 'hiamcreativiy_gh_cfg_v1';
+
+      let bags = loadLocalBags();
+      let admin = false;
+      let activePage = 'accueil';
+      let activeCategory = 'Tous';
+      let pendingDeleteId = null;
+      let uploadedDataUrl = '';
+      let syncState = 'local'; // 'local' | 'syncing' | 'online' | 'error'
+
+      const $ = function (id) { return document.getElementById(id); };
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const pages = document.querySelectorAll('.page');
+
+      // Auto-detect GitHub Pages owner/repo when hosted on *.github.io
+      function detectGithubPagesRepo() {
+        try {
+          const host = window.location.hostname || '';
+          if (host.indexOf('.github.io') !== -1) {
+            const owner = host.split('.')[0];
+            const pathParts = (window.location.pathname || '').split('/').filter(Boolean);
+            const repo = pathParts.length > 0 ? pathParts[0] : (owner + '.github.io');
+            return { owner: owner, repo: repo };
+          }
+        } catch (err) {
+          // Ignore
+        }
+        return { owner: '', repo: '' };
+      }
+
+      function loadGhConfig() {
+        let saved = { owner: '', repo: '', token: '' };
+        try {
+          const raw = localStorage.getItem(LOCAL_GH_CFG_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') saved = parsed;
+          }
+        } catch (err) {
+          // Ignore
+        }
+        const detected = detectGithubPagesRepo();
+        return {
+          owner: (saved.owner || DEFAULT_GH_OWNER || detected.owner || '').trim(),
+          repo: (saved.repo || DEFAULT_GH_REPO || detected.repo || '').trim(),
+          token: (saved.token || '').trim()
+        };
+      }
+
+      function saveGhConfig(cfg) {
+        try {
+          localStorage.setItem(LOCAL_GH_CFG_KEY, JSON.stringify(cfg));
+        } catch (err) {
+          // Ignore
+        }
+      }
+
+      function loadLocalBags() {
+        try {
+          const raw = localStorage.getItem(LOCAL_BAGS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {
+          // Ignore
+        }
+        return [];
+      }
+
+      function saveLocalBags() {
+        try {
+          localStorage.setItem(LOCAL_BAGS_KEY, JSON.stringify(bags));
+        } catch (err) {
+          showToast('Stockage local plein : utilisez une image plus légère.');
+        }
+      }
+
+      function encodeUtf8Base64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function decodeUtf8Base64(b64) {
+        const bin = atob(b64.replace(/\s/g, ''));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function updateSyncPill() {
+        const pill = $('syncStatusPill');
+        if (!pill) return;
+        const cfg = loadGhConfig();
+        if (!cfg.owner || !cfg.repo) {
+          pill.textContent = 'Sauvegarde locale';
+          pill.className = 'sync-pill';
+          return;
+        }
+        if (syncState === 'syncing') {
+          pill.textContent = 'Synchronisation GitHub…';
+          pill.className = 'sync-pill';
+        } else if (syncState === 'online') {
+          pill.textContent = cfg.token ? 'Connecté à GitHub ✓' : 'Lecture GitHub ✓';
+          pill.className = 'sync-pill online';
+        } else if (syncState === 'error') {
+          pill.textContent = 'Erreur GitHub (copie locale)';
+          pill.className = 'sync-pill';
+        } else {
+          pill.textContent = cfg.token ? 'GitHub configuré' : 'Lecture seule (ajoutez votre token)';
+          pill.className = 'sync-pill';
+        }
+      }
+
+      async function fetchFromGithub() {
+        const cfg = loadGhConfig();
+        if (!cfg.owner || !cfg.repo) {
+          updateSyncPill();
+          return;
+        }
+        syncState = 'syncing';
+        updateSyncPill();
+
+        try {
+          let loaded = null;
+
+          // If owner has token, read live from GitHub API (instant, no CDN cache)
+          if (cfg.token) {
+            const apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + GH_DATA_FILE + '?ref=' + encodeURIComponent(GH_BRANCH) + '&t=' + Date.now();
+            const res = await fetch(apiUrl, {
+              headers: {
+                'Accept': 'application/vnd.github+json',
+                'Authorization': 'Bearer ' + cfg.token
+              },
+              cache: 'no-store'
+            });
+            if (res.status === 404) {
+              loaded = [];
+            } else if (res.ok) {
+              const json = await res.json();
+              if (json && json.content) {
+                const parsed = JSON.parse(decodeUtf8Base64(json.content));
+                if (Array.isArray(parsed)) loaded = parsed;
+              }
+            }
+          }
+
+          // Public visitors read from raw.githubusercontent.com (free, fast, no token required)
+          if (loaded === null) {
+            const rawUrl = 'https://raw.githubusercontent.com/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/' + encodeURIComponent(GH_BRANCH) + '/' + GH_DATA_FILE + '?t=' + Date.now();
+            const res = await fetch(rawUrl, { cache: 'no-store' });
+            if (res.status === 404) {
+              loaded = [];
+            } else if (res.ok) {
+              const parsed = await res.json();
+              if (Array.isArray(parsed)) loaded = parsed;
+            }
+          }
+
+          if (loaded !== null) {
+            bags = loaded;
+            saveLocalBags();
+            syncState = 'online';
+            updateSyncPill();
+            render();
+            return;
+          }
+          throw new Error('Impossible de lire bags.json');
+        } catch (err) {
+          syncState = 'error';
+          updateSyncPill();
+        }
+      }
+
+      async function pushToGithub() {
+        const cfg = loadGhConfig();
+        if (!cfg.owner || !cfg.repo || !cfg.token) {
+          updateSyncPill();
+          return false;
+        }
+        syncState = 'syncing';
+        updateSyncPill();
+
+        const apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + GH_DATA_FILE;
+        const headers = {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': 'Bearer ' + cfg.token,
+          'Content-Type': 'application/json'
+        };
+
+        try {
+          // 1. Get current SHA if bags.json already exists
+          let sha = null;
+          const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(GH_BRANCH) + '&t=' + Date.now(), {
+            headers: headers,
+            cache: 'no-store'
+          });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing && existing.sha ? existing.sha : null;
+          }
+
+          // 2. Commit updated bags.json
+          const payload = {
+            message: 'Mise à jour du stock Hiamcreativiy',
+            content: encodeUtf8Base64(JSON.stringify(bags, null, 2)),
+            branch: GH_BRANCH
+          };
+          if (sha) payload.sha = sha;
+
+          const putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers: headers,
+            body: JSON.stringify(payload)
+          });
+          if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+
+          syncState = 'online';
+          updateSyncPill();
+          return true;
+        } catch (err) {
+          syncState = 'error';
+          updateSyncPill();
+          showToast('Sauvegardé localement (vérifiez votre token/dépôt GitHub).');
+          return false;
+        }
+      }
+
+      function waLink(message) {
+        return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+      }
+
+      $('wa').href = waLink('Bonjour Hiamcreativiy, je souhaite avoir des informations sur vos sacs faits main.');
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2600);
+      }
+
+      function save() {
+        saveLocalBags();
+        render();
+        pushToGithub();
+      }
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function switchPage(pageName) {
+        admin = false;
+        $('admin').classList.remove('show');
+        $('storeMain').style.display = 'block';
+        activePage = pageName;
+
+        pages.forEach(function (p) {
+          p.classList.toggle('active', p.id === 'page-' + pageName);
+        });
+        navBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-page') === pageName);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        render();
+      }
+
+      function openAdmin() {
+        admin = true;
+        $('search').value = '';
+        $('clearSearch').style.display = 'none';
+        $('storeMain').style.display = 'none';
+        $('admin').classList.add('show');
+        const cfg = loadGhConfig();
+        $('ghOwnerInput').value = cfg.owner;
+        $('ghRepoInput').value = cfg.repo;
+        $('ghTokenInput').value = cfg.token;
+        navBtns.forEach(function (btn) { btn.classList.remove('active'); });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        updateSyncPill();
+        renderAdmin();
+        showToast('Mode gestion activé.');
+      }
+
+      function cardHtml(b) {
+        const stock = Number(b.stock) || 0;
+        const out = stock <= 0;
+        return (
+          '<article class="card">' +
+            '<div class="photo">' +
+              (b.image
+                ? '<img src="' + escapeHtml(b.image) + '" alt="' + escapeHtml(b.name) + '" />'
+                : '<span class="placeholder">Sac artisanal</span>') +
+              '<span class="badge ' + (out ? 'out' : '') + '">' + (out ? 'Épuisé' : 'En stock : ' + stock) + '</span>' +
+            '</div>' +
+            '<div class="details">' +
+              '<h3>' + escapeHtml(b.name) + '</h3>' +
+              '<div class="desc">' + escapeHtml(b.description || 'Création faite à la main.') + '</div>' +
+              '<div class="price-row">' +
+                '<span class="price">' + Number(b.price).toLocaleString('fr-MA') + ' DH</span>' +
+                '<span class="stock ' + (out ? 'out' : '') + '">' + escapeHtml(b.category || 'Artisanal') + '</span>' +
+              '</div>' +
+              '<button type="button" class="order" data-order="' + escapeHtml(b.id) + '" ' + (out ? 'disabled' : '') + '>' +
+                (out ? 'Indisponible' : 'Commander ce sac') +
+              '</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderFilters() {
+        if (bags.length === 0) {
+          $('categoryFilters').innerHTML = '';
+          return;
+        }
+        const cats = ['Tous'];
+        bags.forEach(function (b) {
+          const c = (b.category || '').trim();
+          if (c && cats.indexOf(c) === -1) cats.push(c);
+        });
+        if (cats.indexOf(activeCategory) === -1) activeCategory = 'Tous';
+        $('categoryFilters').innerHTML = cats.map(function (c) {
+          return '<button type="button" class="filter-pill ' + (c === activeCategory ? 'active' : '') + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+        }).join('');
+      }
+
+      function render() {
+        if (bags.length === 0) {
+          $('homeProducts').innerHTML = '';
+          $('homeEmpty').style.display = 'block';
+        } else {
+          $('homeEmpty').style.display = 'none';
+          $('homeProducts').innerHTML = bags.slice(0, 4).map(cardHtml).join('');
+        }
+
+        renderFilters();
+        const q = $('search').value.trim().toLowerCase();
+        const filtered = bags.filter(function (b) {
+          if (activeCategory !== 'Tous' && (b.category || '').trim() !== activeCategory) return false;
+          if (!q) return true;
+          return [b.name, b.category, b.description].join(' ').toLowerCase().indexOf(q) !== -1;
+        });
+
+        $('products').innerHTML = filtered.map(cardHtml).join('');
+        $('count').textContent = filtered.length + ' modèle(s)';
+
+        if (filtered.length === 0) {
+          $('empty').style.display = 'block';
+          if (bags.length === 0) {
+            $('emptyTitle').textContent = 'Aucun sac disponible pour le moment';
+            $('emptyDesc').textContent = 'De nouvelles créations artisanales arrivent bientôt.';
+          } else {
+            $('emptyTitle').textContent = 'Aucun sac trouvé';
+            $('emptyDesc').textContent = 'Essayez un autre mot-clé ou changez de catégorie.';
+          }
+        } else {
+          $('empty').style.display = 'none';
+        }
+
+        if (admin) renderAdmin();
+      }
+
+      function renderAdmin() {
+        const totalStock = bags.reduce(function (s, b) { return s + (Number(b.stock) || 0); }, 0);
+        const outCount = bags.filter(function (b) { return (Number(b.stock) || 0) <= 0; }).length;
+        $('statModels').textContent = String(bags.length);
+        $('statStock').textContent = String(totalStock);
+        $('statOut').textContent = String(outCount);
+
+        $('adminList').innerHTML = bags.map(function (b) {
+          return (
+            '<div class="adminRow">' +
+              '<div class="adminRow-left">' +
+                (b.image ? '<img class="adminThumb" src="' + escapeHtml(b.image) + '" alt="" />' : '<div class="adminThumb"></div>') +
+                '<div>' +
+                  '<strong>' + escapeHtml(b.name) + '</strong>' +
+                  '<div class="muted">' + Number(b.price).toLocaleString('fr-MA') + ' DH • Stock : ' + (Number(b.stock) || 0) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="adminActions">' +
+                '<button type="button" class="btn-sm" data-delta="-1" data-id="' + escapeHtml(b.id) + '">−1</button>' +
+                '<button type="button" class="btn-sm" data-delta="1" data-id="' + escapeHtml(b.id) + '">+1</button>' +
+                '<button type="button" class="btn-sm danger" data-del="' + escapeHtml(b.id) + '">Supprimer</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('') || '<p class="muted">Aucun sac ajouté pour le moment. Utilisez le formulaire ci-dessus pour ajouter votre premier modèle.</p>';
+      }
+
+      function compressFile(file, cb) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const maxDim = 680;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            cb(c.toDataURL('image/jpeg', 0.74));
+          };
+          img.onerror = function () { cb(ev.target.result); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Navigation events
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchPage(btn.getAttribute('data-page'));
+        });
+      });
+      $('brandBtn').addEventListener('click', function () { switchPage('accueil'); });
+      $('heroShopBtn').addEventListener('click', function () { switchPage('boutique'); });
+      $('heroAboutBtn').addEventListener('click', function () { switchPage('apropos'); });
+      $('seeAllBtn').addEventListener('click', function () { switchPage('boutique'); });
+      $('exitAdminBtn').addEventListener('click', function () { switchPage(activePage || 'accueil'); });
+
+      // Search & Secret Admin Code (Hind123)
+      $('search').addEventListener('input', function () {
+        const raw = $('search').value;
+        $('clearSearch').style.display = raw.length ? 'inline-block' : 'none';
+        const val = raw.trim().toLowerCase();
+        if (val === ADMIN_CODE) {
+          openAdmin();
+          return;
+        }
+        if (!admin && val.length > 0 && activePage !== 'boutique') {
+          switchPage('boutique');
+          return;
+        }
+        render();
+      });
+
+      $('clearSearch').addEventListener('click', function () {
+        $('search').value = '';
+        $('clearSearch').style.display = 'none';
+        render();
+        $('search').focus();
+      });
+
+      // Category Filter Click
+      $('categoryFilters').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCategory = btn.getAttribute('data-cat');
+        render();
+      });
+
+      // Order Bag Click
+      $('storeMain').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-order]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-order');
+        const b = bags.find(function (x) { return x.id === id; });
+        if (!b || (Number(b.stock) || 0) <= 0) return;
+        const url = waLink('Bonjour Hiamcreativiy, je souhaite commander : ' + b.name + ' (' + b.price + ' DH). Est-il disponible ?');
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Admin Image Upload
+      $('imageFile').addEventListener('change', function () {
+        const f = $('imageFile').files && $('imageFile').files[0];
+        if (!f) return;
+        $('fileLabelText').textContent = 'Photo prête ✓';
+        compressFile(f, function (dataUrl) {
+          uploadedDataUrl = dataUrl;
+        });
+      });
+
+      // Admin Add Form
+      $('addForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const img = uploadedDataUrl || $('image').value.trim();
+        bags.unshift({
+          id: 'bag-' + Date.now(),
+          name: $('name').value.trim(),
+          category: $('category').value.trim() || 'Artisanal',
+          price: Math.max(0, Number($('price').value) || 0),
+          stock: Math.max(0, parseInt($('stock').value, 10) || 0),
+          image: img,
+          description: $('description').value.trim()
+        });
+        uploadedDataUrl = '';
+        $('fileLabelText').textContent = 'Ou choisir une photo';
+        e.target.reset();
+        save();
+        showToast('Sac ajouté.');
+      });
+
+      // Admin Stock & Delete Actions
+      $('adminList').addEventListener('click', function (e) {
+        const deltaBtn = e.target.closest('[data-delta]');
+        if (deltaBtn) {
+          const id = deltaBtn.getAttribute('data-id');
+          const delta = parseInt(deltaBtn.getAttribute('data-delta'), 10);
+          const b = bags.find(function (x) { return x.id === id; });
+          if (b) {
+            b.stock = Math.max(0, (Number(b.stock) || 0) + delta);
+            save();
+            showToast('Stock mis à jour : ' + b.stock);
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-del');
+          const b = bags.find(function (x) { return x.id === id; });
+          if (!b) return;
+          pendingDeleteId = id;
+          $('deleteModalText').textContent = 'Voulez-vous supprimer « ' + b.name + ' » de la boutique ?';
+          $('deleteModal').classList.add('open');
+        }
+      });
+
+      // GitHub Sync Controls
+      $('saveGhBtn').addEventListener('click', function () {
+        const cfg = {
+          owner: $('ghOwnerInput').value.trim(),
+          repo: $('ghRepoInput').value.trim(),
+          token: $('ghTokenInput').value.trim()
+        };
+        if (!cfg.owner || !cfg.repo) {
+          showToast('Indiquez votre nom GitHub et le nom du dépôt.');
+          return;
+        }
+        saveGhConfig(cfg);
+        if (cfg.token && bags.length > 0) {
+          pushToGithub().then(function (ok) {
+            if (ok) showToast('Connecté et sauvegardé sur GitHub ✓');
+          });
+        } else {
+          fetchFromGithub().then(function () {
+            showToast('Dépôt GitHub connecté.');
+          });
+        }
+      });
+
+      $('pullGhBtn').addEventListener('click', function () {
+        fetchFromGithub().then(function () {
+          showToast('Données actualisées depuis GitHub.');
+        });
+      });
+
+      $('cancelDeleteBtn').addEventListener('click', function () {
+        pendingDeleteId = null;
+        $('deleteModal').classList.remove('open');
+      });
+
+      $('confirmDeleteBtn').addEventListener('click', function () {
+        if (!pendingDeleteId) return;
+        bags = bags.filter(function (x) { return x.id !== pendingDeleteId; });
+        pendingDeleteId = null;
+        $('deleteModal').classList.remove('open');
+        save();
+        showToast('Sac supprimé.');
+      });
+
+      $('deleteModal').addEventListener('click', function (e) {
+        if (e.target === $('deleteModal')) {
+          pendingDeleteId = null;
+          $('deleteModal').classList.remove('open');
+        }
+      });
+
+      render();
+      fetchFromGithub();
+    })();
+  </script>
 </body>
 </html>
+```
